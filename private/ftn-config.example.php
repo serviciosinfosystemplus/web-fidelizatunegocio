@@ -10,9 +10,9 @@
  */
 return [
     // Claves de Stripe: Desarrolladores > Claves de API
-    'stripe_secret_key'     => 'PON_AQUI_LA_CLAVE_SECRETA', // empieza por sk_test_ (pruebas) o sk_live_ (real),
+    'stripe_secret_key'     => 'PON_AQUI_LA_CLAVE_SECRETA', // empieza por sk_test_ (pruebas) o sk_live_ (real)
     // Desarrolladores > Webhooks > tu endpoint > "Secreto de firma"
-    'stripe_webhook_secret' => 'PON_AQUI_EL_SECRETO_DEL_WEBHOOK', // empieza por whsec_,
+    'stripe_webhook_secret' => 'PON_AQUI_EL_SECRETO_DEL_WEBHOOK', // empieza por whsec_
 
     // Price ID de cada plan (Catálogo de productos > producto > precio mensual recurrente)
     'prices' => [
