@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div>
+      <Logo light />
+      <p class="about">
+        Fidelización automática para comercios locales, con plataforma propia.
+        Atención cercana desde Ocaña por {site.titular.nombre}.
+      </p>
+    </div>
+    <div>
+      <h2 class="h">Contacto</h2>
+      <ul>
+        <li><a href={`tel:${site.telefonoHref}`}>{site.telefono}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={`https://wa.me/${site.whatsapp}`} rel="noopener">WhatsApp</a></li>
+        <li class="muted">{site.horario}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h">Clientes</h2>
+      <ul>
+        <li><a href={site.panelUrl}>Acceder a mi panel</a></li>
+        <li><a href="/alta/">Darme de alta</a></li>
+        <li><a href={site.portalStripe} rel="noopener">Gestionar mi suscripción</a></li>
+        <li><a href="/#preguntas">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h">Legal</h2>
+      <ul>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/privacidad/">Política de privacidad</a></li>
+        <li><a href="/cookies/">Política de cookies</a></li>
+        <li><a href="/condiciones/">Condiciones de contratación</a></li>
+        <li><a href="/accesibilidad/">Accesibilidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container base">
+    <p>© {year} {site.titular.nombre} · {site.dominio}</p>
+    <p>Plataforma de fidelización desarrollada por {site.titular.nombre}.</p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: #d8d2c8; padding: 4rem 0 2rem; }
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .about { margin-top: 1rem; max-width: 34ch; font-size: 0.97rem; }
+  .h { font-family: var(--font-body); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.97rem; }
+  a { color: #d8d2c8; text-decoration: none; }
+  a:hover { color: var(--amber); text-decoration: underline; }
+  .muted { color: #a59e93; font-size: 0.9rem; }
+  .base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+    border-top: 1px solid #3a352f; margin-top: 3rem; padding-top: 1.5rem; font-size: 0.88rem; color: #a59e93;
+  }
+  .base p { margin: 0; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

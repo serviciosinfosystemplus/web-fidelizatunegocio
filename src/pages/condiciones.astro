@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { planes, notaPrecio } from '../data/planes';
+const t = site.titular;
+---
+<Base title="Condiciones de contratación">
+  <article class="legal"><div class="container">
+    <h1>Condiciones de contratación</h1>
+    <h2>1. Partes y objeto</h2>
+    <p>Estas condiciones regulan la contratación en {site.dominio} del servicio de fidelización de clientes que presta {t.nombre} (NIF {t.nif}) a través de su plataforma app.fidelizatunegocio.es. El servicio está dirigido a empresas y profesionales para su actividad comercial.</p>
+    <h2>2. Planes y precios</h2>
+    <ul>
+      {planes.map((p) => <li><strong>{p.nombre}</strong>: {p.precio} €/mes. {p.incluye.join(', ')}.</li>)}
+    </ul>
+    <p>{notaPrecio}. Los precios vigentes son los publicados en la web en el momento de la contratación.</p>
+    <h2>3. Proceso de contratación</h2>
+    <p>El cliente elige un plan, completa el formulario de alta, acepta estas condiciones y paga la primera cuota mediante Stripe. El contrato se considera celebrado cuando el pago se confirma. Recibirás la confirmación y el recibo por email, y nos pondremos en contacto contigo en un plazo de 24–48 horas laborables para la puesta en marcha.</p>
+    <h2>4. Pago y renovación</h2>
+    <p>La suscripción es mensual y se renueva automáticamente cada mes en la misma fecha, con cargo a la tarjeta indicada. Las facturas se envían por email y están disponibles en el portal de cliente.</p>
+    <h2>5. Sin permanencia y cancelación</h2>
+    <p>No hay permanencia mínima. Puedes cancelar en cualquier momento desde el <a href={site.portalStripe} rel="noopener">portal de cliente</a> o escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>. La baja será efectiva al final del periodo mensual ya pagado, sin nuevos cargos. No se reembolsan los periodos ya iniciados.</p>
+    <h2>6. Cambios de plan</h2>
+    <p>Puedes cambiar de plan desde el portal de cliente. La diferencia se prorratea y se refleja en la siguiente factura.</p>
+    <h2>7. Impago</h2>
+    <p>Si un cobro no puede realizarse, Stripe reintentará el cargo y te avisaremos. Si el impago persiste, el servicio podrá suspenderse hasta su regularización.</p>
+    <h2>8. Obligaciones del cliente</h2>
+    <p>El cliente se compromete a facilitar datos veraces, a usar el servicio conforme a la ley y a obtener, cuando corresponda, el consentimiento de sus propios clientes para comunicarse con ellos. Las reseñas en Google deben proceder de clientes reales y cumplir las políticas de Google.</p>
+    <h2>9. Resultados</h2>
+    <p>El servicio aplica estrategias de fidelización, captación y reputación online. Los resultados dependen de cada negocio y de su clientela, por lo que no se garantizan cifras concretas de ventas, clientes, reseñas ni posiciones en Google.</p>
+    <h2>10. Protección de datos</h2>
+    <p>Los datos se tratan según nuestra <a href="/privacidad/">política de privacidad</a>.</p>
+    <h2>11. Legislación y jurisdicción</h2>
+    <p>Estas condiciones se rigen por la ley española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Ocaña (Toledo).</p>
+  </div></article>
+</Base>

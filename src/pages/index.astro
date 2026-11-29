@@ -1,0 +1,251 @@
+---
+import Base from '../layouts/Base.astro';
+import StampCard from '../components/StampCard.astro';
+import PlanCard from '../components/PlanCard.astro';
+import { planes } from '../data/planes';
+import { site } from '../data/site';
+
+const ventajas = [
+  { n: '01', t: 'Clientes que vuelven', d: 'Tus clientes se unen a tu Club VIP y reciben un regalo de bienvenida y otro por su cumpleaños. Tienen un motivo para volver a tu tienda y no a la de enfrente.' },
+  { n: '02', t: 'Clientes nuevos por recomendación', d: 'Tus propios clientes te presentan a sus amigos y familiares. La captación se hace de forma automática, sin repartir folletos.' },
+  { n: '03', t: 'Más visible en Google', d: 'Más reseñas de clientes reales y un perfil de empresa en Google bien cuidado: información actualizada y palabras clave de tu sector.' },
+  { n: '04', t: 'Campañas que venden', d: 'Con tu base de datos de clientes puedes lanzar campañas de ventas para llenar los días flojos o dar salida al stock.' },
+];
+
+const pasos = [
+  { t: 'Elige tu plan', d: 'Rellena el alta con los datos de tu negocio y paga la primera cuota con tarjeta de forma segura.' },
+  { t: 'Te llamamos y lo dejamos listo', d: 'En 24–48 h laborables te contactamos para configurar tu club, tus regalos y tu perfil.' },
+  { t: 'Tus clientes se apuntan', d: 'Les invitas a unirse al Club VIP y el sistema se encarga de bienvenidas, cumpleaños y recomendaciones.' },
+  { t: 'Tú atiendes tu negocio', d: 'El sistema trabaja de forma automática. Nosotros seguimos a tu lado para lo que necesites.' },
+];
+
+const sectores = [
+  { e: '🛍️', t: 'Comercio local y tiendas', d: 'Moda, calzado, regalo, papelería, ferretería, informática…' },
+  { e: '☕', t: 'Bares, cafeterías y restaurantes', d: 'Clientes de diario que valoran un detalle por volver.' },
+  { e: '✂️', t: 'Peluquerías y estética', d: 'Citas recurrentes y cumpleaños que se convierten en visitas.' },
+  { e: '🥖', t: 'Alimentación', d: 'Panaderías, fruterías, carnicerías, herbolarios.' },
+  { e: '🏋️', t: 'Gimnasios y academias', d: 'Cuotas, renovaciones y recomendaciones entre alumnos.' },
+  { e: '🐾', t: 'Servicios de barrio', d: 'Veterinarias, talleres, ópticas, farmacias y parafarmacias.' },
+];
+
+const faqs = [
+  { q: '¿Tengo permanencia?', a: 'No. Pagas mes a mes y puedes cancelar cuando quieras desde tu portal de cliente. La suscripción sigue activa hasta el final del mes ya pagado.' },
+  { q: '¿Cómo se paga?', a: 'Con tarjeta, a través de Stripe, una de las plataformas de pago más usadas del mundo. Nosotros nunca vemos ni guardamos los datos de tu tarjeta. Cada mes recibes tu factura por email.' },
+  { q: '¿Puedo cambiar de plan más adelante?', a: 'Sí. Puedes subir o bajar de plan cuando lo necesites; el importe se ajusta en la siguiente factura.' },
+  { q: '¿Necesito saber de informática o de marketing?', a: 'No. Nosotros configuramos todo contigo por teléfono o en persona. El sistema funciona solo y tú sigues centrado en tu negocio.' },
+  { q: '¿Qué pasa después de pagar?', a: 'Recibes al momento un email para crear tu contraseña y entrar en tu panel. Además, te llamamos en 24–48 h laborables para ayudarte a poner en marcha tu club.' },
+  { q: '¿Quién me atiende?', a: `${site.titular.nombre}, empresa de informática de Ocaña que desarrolla la plataforma. Damos servicio en ${site.zona}, y también a distancia en el resto de España.` },
+];
+---
+<Base title="Fideliza tu Negocio · Clientes que vuelven y clientes nuevos, en automático">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Fidelización automática para comercios locales</p>
+        <h1>Que tus clientes <span class="hl">vuelvan</span> y traigan a otros.</h1>
+        <p class="lead">
+          Club VIP, regalos de bienvenida y de cumpleaños, clientes nuevos por recomendación y más reseñas en Google.
+          Todo funciona solo, desde <strong>9,90 €/mes</strong> y sin permanencia.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="/alta/">Darme de alta</a>
+          <a class="btn btn-ghost" href="#planes">Ver planes</a>
+        </div>
+        <ul class="trust">
+          <li>Sin permanencia</li>
+          <li>Pago seguro con Stripe</li>
+          <li>Atención cercana desde Ocaña</li>
+        </ul>
+      </div>
+      <StampCard />
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="problem">
+    <div class="container problem-inner">
+      <p class="big">
+        Tus clientes te conocen, te aprecian… y aun así a veces compran en la competencia.
+        <span>Dales un motivo para volver.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- VENTAJAS -->
+  <section class="section" id="ventajas">
+    <div class="container">
+      <p class="eyebrow">Qué consigues</p>
+      <h2>Las estrategias de las grandes marcas,<br />adaptadas a tu comercio.</h2>
+      <div class="ventajas">
+        {ventajas.map((v) => (
+          <article class="ventaja">
+            <span class="num" aria-hidden="true">{v.n}</span>
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="section how" id="como-funciona">
+    <div class="container">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>En marcha en cuatro pasos.</h2>
+      <ol class="pasos">
+        {pasos.map((p, i) => (
+          <li>
+            <span class="step" aria-hidden="true">{i + 1}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section class="section planes-sec" id="planes">
+    <div class="container">
+      <div class="planes-head">
+        <div>
+          <p class="eyebrow">Planes y precios</p>
+          <h2>Elige el plan que encaja con tu negocio.</h2>
+        </div>
+        <p class="lead">Sin permanencia ni costes de alta. Cambia de plan o cancela cuando quieras.</p>
+      </div>
+      <div class="planes">
+        {planes.map((p) => <PlanCard plan={p} />)}
+      </div>
+      <p class="doubt">
+        ¿Dudas sobre qué plan elegir? <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola, quiero información sobre Fideliza tu Negocio')}`} rel="noopener">Escríbenos por WhatsApp</a> o llámanos al <a href={`tel:${site.telefonoHref}`}>{site.telefono}</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section class="section" id="para-quien">
+    <div class="container">
+      <p class="eyebrow">Para quién es</p>
+      <h2>Para cualquier negocio con clientes que repiten.</h2>
+      <ul class="sectores">
+        {sectores.map((s) => (
+          <li>
+            <span class="emoji" aria-hidden="true">{s.e}</span>
+            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-sec" id="preguntas">
+    <div class="container faq-grid">
+      <div>
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Lo que nos suelen preguntar.</h2>
+        <p class="lead">¿No encuentras tu respuesta? Escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <div class="faqs">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>Empieza hoy a crecer en ventas y clientes.</h2>
+      <p>Date de alta en dos minutos. Nosotros nos encargamos del resto.</p>
+      <a class="btn btn-amber" href="/alta/">Darme de alta</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+  .hl { position: relative; white-space: nowrap; color: var(--green); }
+  .hl::after {
+    content: ''; position: absolute; left: -2%; right: -2%; bottom: 0.04em; height: 0.26em;
+    background: var(--amber); opacity: 0.55; z-index: -1; border-radius: 4px;
+  }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 2rem 0 1.6rem; }
+  .trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-size: 0.93rem; font-weight: 600; color: var(--ink-soft); }
+  .trust li::before { content: '✓'; color: var(--green); margin-right: 0.4rem; font-weight: 800; }
+
+  .problem { background: var(--green); color: #fff; padding: clamp(3rem, 7vw, 5rem) 0; }
+  .big { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.2; letter-spacing: -0.02em; max-width: 26ch; margin: 0; font-weight: 600; }
+  .big span { display: block; color: var(--amber); margin-top: 0.4rem; }
+
+  .ventajas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .ventaja { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; }
+  .ventaja p { color: var(--ink-soft); font-size: 0.98rem; margin: 0; }
+  .num { display: block; font-family: var(--font-display); font-weight: 800; color: var(--amber); font-size: 1.1rem; margin-bottom: 1.6rem; }
+
+  .how { background: var(--amber-tint); }
+  .pasos { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: s; position: relative; }
+  .pasos li { position: relative; }
+  .pasos li:not(:last-child)::after {
+    content: ''; position: absolute; top: 24px; left: 60px; right: -1.5rem; border-top: 2px dashed #e2c79c;
+  }
+  .step {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--ink); color: var(--amber); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; margin-bottom: 1.2rem;
+  }
+  .pasos p { color: var(--ink-soft); font-size: 0.98rem; }
+
+  .planes-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+  .planes-head h2 { max-width: 18ch; margin-bottom: 0; }
+  .planes-head .lead { max-width: 36ch; margin: 0; }
+  .planes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3.5rem; align-items: stretch; }
+  .doubt { text-align: center; margin: 2.5rem 0 0; color: var(--ink-soft); }
+
+  .sectores { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .sectores li { display: flex; gap: 1rem; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
+  .sectores h3 { font-size: 1.08rem; margin-bottom: 0.25rem; }
+  .sectores p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .emoji { font-size: 1.8rem; line-height: 1; background: var(--green-tint); border-radius: 12px; padding: 0.55rem; }
+
+  .faq-sec { background: var(--paper); border-block: 1px solid var(--line); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; position: relative;
+    font-weight: 700; font-size: 1.08rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+'; position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%);
+    font-size: 1.6rem; font-weight: 400; color: var(--green); transition: transform 0.2s;
+  }
+  details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  details p { color: var(--ink-soft); padding-bottom: 1.2rem; margin: 0; }
+
+  .cta { background: var(--ink); color: #fff; padding: clamp(4rem, 8vw, 6rem) 0; text-align: center; }
+  .cta-inner { max-width: 760px; }
+  .cta p { color: #c9c2b7; font-size: 1.15rem; margin-bottom: 2rem; }
+
+  @media (max-width: 1080px) {
+    .ventajas, .planes { grid-template-columns: repeat(2, 1fr); }
+    .pasos { grid-template-columns: repeat(2, 1fr); }
+    .pasos li::after { display: none; }
+    .planes { gap: 2rem 1.25rem; }
+  }
+  @media (max-width: 880px) {
+    .hero-grid, .faq-grid { grid-template-columns: 1fr; }
+    .sectores { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .ventajas, .planes, .pasos, .sectores { grid-template-columns: 1fr; }
+    .hl { white-space: normal; }
+  }
+</style>

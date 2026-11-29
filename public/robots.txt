@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /gracias/
+
+Sitemap: https://fidelizatunegocio.es/sitemap-index.xml

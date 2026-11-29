@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Declaración de accesibilidad">
+  <article class="legal"><div class="container">
+    <h1>Declaración de accesibilidad</h1>
+    <p>{site.titular.nombre} se compromete a que {site.dominio} sea accesible, siguiendo las pautas WCAG 2.1 nivel AA.</p>
+    <h2>Medidas aplicadas</h2>
+    <ul>
+      <li>Estructura de encabezados semántica y enlace para saltar al contenido.</li>
+      <li>Navegación completa con teclado y foco visible.</li>
+      <li>Contraste de color suficiente en textos y botones.</li>
+      <li>Formularios con etiquetas, mensajes de error y campos marcados.</li>
+      <li>Respeto de la preferencia de movimiento reducido.</li>
+    </ul>
+    <h2>Contacto</h2>
+    <p>Si encuentras alguna barrera de accesibilidad, escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a> y la corregiremos lo antes posible.</p>
+    <p>Fecha de la declaración: noviembre de 2026.</p>
+  </div></article>
+</Base>

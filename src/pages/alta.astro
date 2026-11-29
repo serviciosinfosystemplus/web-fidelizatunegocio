@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import { planes, notaPrecio } from '../data/planes';
+import { site } from '../data/site';
+
+const sectores = [
+  'Comercio / tienda', 'Bar, cafetería o restaurante', 'Peluquería o estética', 'Alimentación',
+  'Gimnasio o academia', 'Salud (óptica, farmacia, fisio…)', 'Taller o servicios', 'Otro',
+];
+---
+<Base title="Alta y contratación" description="Date de alta en Fideliza tu Negocio: elige tu plan, rellena los datos de tu negocio y paga de forma segura con Stripe.">
+  <section class="alta">
+    <div class="container grid">
+      <div class="intro">
+        <p class="eyebrow">Alta de negocio</p>
+        <h1>Date de alta en dos minutos.</h1>
+        <p class="lead">Elige tu plan, cuéntanos lo básico de tu negocio y paga la primera cuota con tarjeta. Te llamamos en 24–48 h laborables para dejarlo todo funcionando.</p>
+        <ul class="checks">
+          <li>Sin permanencia: cancela cuando quieras</li>
+          <li>Pago seguro con Stripe, no guardamos tu tarjeta</li>
+          <li>Factura mensual por email</li>
+        </ul>
+        <p class="help">¿Prefieres que te llamemos antes? <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola, quiero darme de alta en Fideliza tu Negocio')}`} rel="noopener">Escríbenos por WhatsApp</a>.</p>
+      </div>
+
+      <form class="form" method="post" action="/api/checkout.php" novalidate>
+        <div id="form-error" class="alert" role="alert" hidden></div>
+        <div id="form-cancel" class="alert info" role="status" hidden>
+          Has salido del pago sin completarlo. No se ha hecho ningún cargo; puedes intentarlo de nuevo cuando quieras.
+        </div>
+
+        <fieldset>
+          <legend><span class="n">1</span> Elige tu plan</legend>
+          <div class="planes">
+            {planes.map((p) => (
+              <label class="plan-opt">
+                <input type="radio" name="plan" value={p.id} required checked={p.destacado} />
+                <span class="box">
+                  <span class="pn">{p.nombre}</span>
+                  <span class="pp">{p.precio} €<small>/mes</small></span>
+                  <span class="pm">{p.miembros}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          <p class="nota">{notaPrecio}. <a href="/#planes">Comparar planes</a></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">2</span> Tu negocio</legend>
+          <div class="row">
+            <div class="field">
+              <label for="negocio">Nombre comercial *</label>
+              <input id="negocio" name="negocio" required maxlength="120" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="sector">Sector *</label>
+              <select id="sector" name="sector" required>
+                <option value="">Selecciona…</option>
+                {sectores.map((s) => <option>{s}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="razon">Razón social o titular *</label>
+              <input id="razon" name="razon" required maxlength="160" />
+            </div>
+            <div class="field">
+              <label for="nif">CIF / NIF *</label>
+              <input id="nif" name="nif" required maxlength="12" pattern="[A-Za-z0-9\-]{8,12}" autocapitalize="characters" aria-describedby="nif-hint" />
+              <small id="nif-hint">Para emitir tus facturas.</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="direccion">Dirección del negocio *</label>
+            <input id="direccion" name="direccion" required maxlength="200" autocomplete="street-address" />
+          </div>
+          <div class="row three">
+            <div class="field">
+              <label for="cp">Código postal *</label>
+              <input id="cp" name="cp" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" />
+            </div>
+            <div class="field">
+              <label for="poblacion">Población *</label>
+              <input id="poblacion" name="poblacion" required maxlength="100" autocomplete="address-level2" />
+            </div>
+            <div class="field">
+              <label for="provincia">Provincia *</label>
+              <input id="provincia" name="provincia" required maxlength="60" autocomplete="address-level1" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="web">Web o ficha de Google (opcional)</label>
+            <input id="web" name="web" type="text" maxlength="250" inputmode="url" placeholder="https://" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">3</span> Persona de contacto</legend>
+          <div class="field">
+            <label for="contacto">Nombre y apellidos *</label>
+            <input id="contacto" name="contacto" required maxlength="120" autocomplete="name" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required maxlength="160" autocomplete="email" aria-describedby="email-hint" />
+              <small id="email-hint">Aquí recibirás las facturas.</small>
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono *</label>
+              <input id="telefono" name="telefono" type="tel" required maxlength="20" autocomplete="tel" pattern="[0-9 +]{9,20}" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="comentarios">¿Algo que debamos saber? (opcional)</label>
+            <textarea id="comentarios" name="comentarios" rows="3" maxlength="1000" placeholder="Mejor horario para llamarte, número de clientes habituales…"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label for="empresa_web">No rellenar</label>
+          <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="consent">
+          <label class="check">
+            <input type="checkbox" name="acepto" value="1" required />
+            <span>He leído y acepto las <a href="/condiciones/" target="_blank">condiciones de contratación</a> y la <a href="/privacidad/" target="_blank">política de privacidad</a>. *</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="comunicaciones" value="1" />
+            <span>Quiero recibir novedades y consejos para mi negocio por email (opcional).</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary submit" type="submit">
+          <span class="label">Continuar al pago seguro</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="secure">Serás redirigido a Stripe para introducir tu tarjeta. La suscripción se renueva cada mes hasta que la canceles.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const form = document.querySelector<HTMLFormElement>('.form')!;
+
+  const plan = params.get('plan');
+  if (plan) {
+    const r = form.querySelector<HTMLInputElement>(`input[name="plan"][value="${CSS.escape(plan)}"]`);
+    if (r) r.checked = true;
+  }
+  if (params.get('cancelado')) document.getElementById('form-cancel')!.hidden = false;
+
+  const errores: Record<string, string> = {
+    datos: 'Revisa los campos marcados: falta algún dato obligatorio o no tiene el formato correcto.',
+    stripe: 'No hemos podido conectar con la pasarela de pago. Inténtalo de nuevo en unos minutos o llámanos.',
+    limite: 'Has hecho demasiados intentos seguidos. Espera unos minutos e inténtalo otra vez.',
+    plan: 'El plan seleccionado no es válido. Elige uno de la lista.',
+  };
+  const err = params.get('error');
+  const errBox = document.getElementById('form-error')!;
+  function showError(msg: string) {
+    errBox.textContent = msg;
+    errBox.hidden = false;
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  if (err && errores[err]) showError(errores[err]);
+
+  form.addEventListener('submit', (e) => {
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      const invalid = Array.from(form.querySelectorAll<HTMLInputElement>('input, select, textarea')).filter((el) => !el.checkValidity());
+      invalid.forEach((el) => el.setAttribute('aria-invalid', 'true'));
+      showError(errores.datos);
+      invalid[0]?.focus({ preventScroll: true });
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('.submit')!;
+    btn.disabled = true;
+    btn.querySelector('.label')!.textContent = 'Conectando con Stripe…';
+  });
+  // Si el usuario vuelve atrás desde Stripe, reactivar el botón
+  window.addEventListener('pageshow', () => {
+    const btn = form.querySelector<HTMLButtonElement>('.submit')!;
+    btn.disabled = false;
+    btn.querySelector('.label')!.textContent = 'Continuar al pago seguro';
+  });
+</script>
+
+<style>
+  .alta { padding: clamp(2.5rem, 6vw, 4.5rem) 0 5rem; }
+  .grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3.5rem; align-items: start; }
+  .intro { position: sticky; top: 100px; }
+  .intro h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
+  .checks { list-style: none; padding: 0; margin: 1.8rem 0; display: grid; gap: 0.7rem; font-weight: 600; }
+  .checks li::before { content: '✓'; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 0.6rem; border-radius: 50%; background: var(--green-tint); color: var(--green); font-size: 0.8rem; }
+  .help { color: var(--ink-soft); }
+
+  .form { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.4rem, 3.5vw, 2.4rem); box-shadow: var(--shadow); }
+  fieldset { border: 0; padding: 0; margin: 0 0 2rem; }
+  legend { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0; }
+  .n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--amber); font-size: 0.95rem; }
+
+  .planes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+  .plan-opt { position: relative; cursor: pointer; }
+  .plan-opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .box { display: grid; gap: 0.1rem; border: 2px solid var(--line); border-radius: 14px; padding: 0.9rem 1rem; transition: border-color 0.15s, background-color 0.15s; }
+  .pn { font-weight: 800; }
+  .pp { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; }
+  .pp small { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+  .pm { font-size: 0.85rem; color: var(--ink-soft); }
+  .plan-opt input:checked + .box { border-color: var(--green); background: var(--green-tint); }
+  .plan-opt input:focus-visible + .box { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .nota { font-size: 0.85rem; color: var(--ink-soft); margin: 0.7rem 0 0; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .row.three { grid-template-columns: 0.7fr 1.2fr 1fr; }
+  .field { display: grid; gap: 0.35rem; margin-bottom: 1rem; align-content: start; }
+  label { font-weight: 600; font-size: 0.93rem; }
+  input:not([type='radio'], [type='checkbox']), select, textarea {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+    background: var(--cream); border: 1.5px solid #d9cfbf; border-radius: 12px; padding: 0.75rem 0.9rem;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgb(14 102 85 / 18%); background: #fff; }
+  [aria-invalid='true'] { border-color: var(--coral) !important; background: #fdf1ee !important; }
+  .field small { color: var(--ink-soft); font-size: 0.82rem; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .consent { display: grid; gap: 0.8rem; margin-bottom: 1.6rem; }
+  .check { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 500; color: var(--ink-soft); cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin-top: 0.15em; accent-color: var(--green); flex: none; }
+
+  .submit { width: 100%; font-size: 1.08rem; padding: 1.15rem; }
+  .submit:disabled { opacity: 0.7; cursor: progress; transform: none; }
+  .secure { text-align: center; font-size: 0.85rem; color: var(--ink-soft); margin: 0.9rem 0 0; }
+
+  .alert { border-radius: 12px; padding: 0.9rem 1rem; margin-bottom: 1.5rem; background: #fdf1ee; color: #8a2c17; border: 1px solid #f1c3b6; font-weight: 600; }
+  .alert.info { background: var(--amber-tint); color: #6b4a12; border-color: #f2d6a6; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; gap: 2rem; }
+    .intro { position: static; }
+  }
+  @media (max-width: 560px) {
+    .row, .row.three { grid-template-columns: 1fr; }
+  }
+</style>
