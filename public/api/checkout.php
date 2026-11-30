@@ -110,7 +110,12 @@ try {
         'mode'                => 'subscription',
         'customer'            => $customerId,
         'client_reference_id' => $ref,
-        'line_items'          => [['price' => $cfg['prices'][$plan], 'quantity' => 1]],
+        'line_items'          => [array_filter([
+            'price'     => $cfg['prices'][$plan],
+            'quantity'  => 1,
+            // IVA en la línea: así se ve en la pantalla de pago y pasa a la suscripción
+            'tax_rates' => !empty($cfg['tax_rate_id']) ? [$cfg['tax_rate_id']] : null,
+        ])],
         'locale'              => 'es',
         'allow_promotion_codes' => 'true',
         'automatic_tax'       => ['enabled' => $cfg['automatic_tax'] ? 'true' : 'false'],
