@@ -1,0 +1,80 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+const links = [
+  { href: '/#como-funciona', label: 'Cómo funciona' },
+  { href: '/#planes', label: 'Planes' },
+  { href: '/#para-quien', label: 'Para quién' },
+  { href: '/#preguntas', label: 'Preguntas' },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Fideliza tu Negocio, inicio"><Logo /></a>
+    <nav aria-label="Principal">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="sr-only">Abrir menú</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <ul id="menu">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href={site.panelUrl}>Acceder</a></li>
+        <li><a class="btn btn-primary btn-sm" href="/alta/">Darme de alta</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('open', !open);
+  });
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      btn?.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('open');
+    }),
+  );
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(251 246 238 / 88%);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { text-decoration: none; color: var(--ink); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.75rem; }
+  ul a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.98rem; }
+  ul a:not(.btn):hover { color: var(--green); }
+  .btn-sm { padding: 0.7rem 1.15rem; font-size: 0.95rem; }
+  .menu-toggle { display: none; }
+
+  @media (max-width: 880px) {
+    .menu-toggle {
+      display: grid; place-items: center; width: 46px; height: 46px;
+      border: 1px solid var(--line); background: var(--paper); border-radius: 12px; cursor: pointer;
+    }
+    .bars, .bars::before, .bars::after {
+      display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; position: relative;
+    }
+    .bars::before, .bars::after { content: ''; position: absolute; left: 0; }
+    .bars::before { top: -6px; }
+    .bars::after { top: 6px; }
+    ul {
+      display: none; position: absolute; left: 0; right: 0; top: 72px;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--cream); border-bottom: 1px solid var(--line); padding: 0.5rem 1.25rem 1.25rem;
+    }
+    ul.open { display: flex; }
+    ul li a:not(.btn) { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+    ul li:last-child { margin-top: 1rem; }
+    ul .btn { width: 100%; }
+  }
+</style>

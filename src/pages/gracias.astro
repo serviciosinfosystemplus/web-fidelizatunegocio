@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="¡Bienvenido!" noindex>
+  <section class="ok">
+    <div class="container inner">
+      <div class="badge" aria-hidden="true">🎉</div>
+      <p class="eyebrow">Alta completada</p>
+      <h1>¡Ya formas parte de Fideliza tu Negocio!</h1>
+      <p class="lead">Hemos recibido tu pago y los datos de tu negocio. En unos minutos te llegará por email la confirmación y el recibo de Stripe.</p>
+      <ol class="next">
+        <li><strong>Revisa tu email:</strong> te hemos enviado un enlace para crear tu contraseña y entrar en tu panel. Si no lo ves, mira en spam.</li>
+        <li><strong>Entra en tu panel</strong> en <a href={site.panelUrl}>{site.panelUrl.replace('https://', '')}</a>: sube tu logo, crea tus premios e imprime el cartel con el QR del club.</li>
+        <li><strong>Te llamamos en 24–48 h laborables</strong> por si quieres que lo configuremos contigo.</li>
+        <li><strong>Gestiona tu suscripción</strong> (facturas, tarjeta, plan o baja) cuando quieras desde el <a href={site.portalStripe} rel="noopener">portal de cliente</a>.</li>
+      </ol>
+      <p class="contact">¿Prisa? Llámanos al <a href={`tel:${site.telefonoHref}`}>{site.telefono}</a> o escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <a class="btn btn-primary" href={site.panelUrl}>Ir a mi panel</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .ok { padding: clamp(3rem, 8vw, 6rem) 0; }
+  .inner { max-width: 720px; text-align: center; }
+  .badge { font-size: 3rem; width: 96px; height: 96px; display: grid; place-items: center; margin: 0 auto 1.5rem; background: var(--amber-tint); border-radius: 50%; }
+  .lead { margin-inline: auto; }
+  .next { text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.5rem 1.5rem 2.8rem; margin: 2rem 0; display: grid; gap: 0.8rem; color: var(--ink-soft); }
+  .next strong { color: var(--ink); }
+  .contact { color: var(--ink-soft); margin-bottom: 2rem; }
+</style>

@@ -1,0 +1,81 @@
+---
+// Tarjeta de cliente VIP ilustrativa (decorativa).
+const stamps = Array.from({ length: 10 }, (_, i) => i < 7);
+---
+<div class="scene" aria-hidden="true">
+  <div class="card">
+    <div class="top">
+      <span class="club">Club VIP</span>
+      <span class="shop">Panadería Lucía</span>
+    </div>
+    <p class="name">María G.</p>
+    <div class="stamps">
+      {stamps.map((on, i) => (
+        <span class:list={['stamp', { on }]} style={`--i:${i}`}>
+          {on ? '♥' : i === 9 ? '🎁' : ''}
+        </span>
+      ))}
+    </div>
+    <p class="hint">3 visitas más para tu regalo</p>
+  </div>
+
+  <div class="bubble b1">
+    <span class="ico">🎂</span>
+    <div><strong>¡Feliz cumpleaños, María!</strong><br />Tu regalo te espera en tienda</div>
+  </div>
+  <div class="bubble b2">
+    <span class="stars">★★★★★</span>
+    <div><strong>Nueva reseña en Google</strong><br />“Siempre un detalle con sus clientes”</div>
+  </div>
+  <div class="bubble b3">
+    <span class="ico">👋</span>
+    <div><strong>+1 cliente nuevo</strong><br />Recomendado por María</div>
+  </div>
+</div>
+
+<style>
+  .scene { position: relative; width: min(100%, 460px); aspect-ratio: 1 / 1.02; margin-inline: auto; }
+  .card {
+    position: absolute; inset: 14% 6% auto 6%;
+    background: linear-gradient(150deg, #0e6655 0%, #0a4b3f 100%);
+    color: #fff; border-radius: 26px; padding: 1.6rem 1.6rem 1.3rem;
+    box-shadow: 0 30px 60px -25px rgb(10 75 63 / 70%);
+    transform: rotate(-4deg);
+  }
+  .card::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 80% at 100% 0%, rgb(255 255 255 / 14%), transparent 60%);
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+  .club { background: var(--amber); color: var(--ink); font-weight: 800; padding: 0.25rem 0.6rem; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .shop { opacity: 0.8; font-weight: 600; }
+  .name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; margin: 1rem 0 1rem; }
+  .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.55rem; }
+  .stamp {
+    aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgb(255 255 255 / 40%);
+    display: grid; place-items: center; font-size: 1.1rem;
+  }
+  .stamp.on {
+    background: var(--amber); border: none; color: var(--coral);
+    animation: pop 0.5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 90ms + 300ms);
+  }
+  .hint { margin: 1rem 0 0; font-size: 0.85rem; opacity: 0.85; }
+  .bubble {
+    position: absolute; display: flex; gap: 0.7rem; align-items: center;
+    background: var(--paper); color: var(--ink); border-radius: 16px; padding: 0.8rem 1rem;
+    font-size: 0.82rem; line-height: 1.35; box-shadow: var(--shadow); max-width: 250px;
+    animation: rise 0.6s ease both;
+  }
+  .bubble strong { font-size: 0.9rem; }
+  .ico { font-size: 1.5rem; }
+  .stars { color: var(--amber); font-size: 0.95rem; letter-spacing: 1px; }
+  .b1 { top: 0; right: 0; animation-delay: 1.3s; }
+  .b2 { bottom: 9%; left: -4%; flex-direction: column; align-items: flex-start; gap: 0.2rem; animation-delay: 1.7s; }
+  .b3 { bottom: 0; right: 2%; animation-delay: 2.1s; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 520px) {
+    .b2 { left: 0; }
+    .bubble { max-width: 210px; font-size: 0.76rem; }
+  }
+</style>

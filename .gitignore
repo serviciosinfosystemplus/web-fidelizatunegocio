@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+private/ftn-config.php
+private/ftn-data/
