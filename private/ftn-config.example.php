@@ -26,8 +26,11 @@ return [
         'expansion' => 'Expansión', '360' => '360º',
     ],
 
-    // Activa el cálculo automático de IVA de Stripe Tax (requiere tenerlo configurado en Stripe).
-    // Si lo dejas en false, crea los precios en Stripe ya con el importe final que quieras cobrar.
+    // IVA. Opción recomendada: precios SIN IVA en Stripe + un tipo impositivo "IVA 21 %"
+    // (Catálogo de productos > Tasas de impuestos, no incluido en el precio). Pega aquí su ID.
+    'tax_rate_id' => '', // txr_...
+
+    // Alternativa: cálculo automático con Stripe Tax (tiene comisión). Deja tax_rate_id vacío si lo usas.
     'automatic_tax' => false,
 
     // URL pública de la web, sin barra final

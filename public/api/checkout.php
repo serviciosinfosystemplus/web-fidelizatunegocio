@@ -116,7 +116,11 @@ try {
         'automatic_tax'       => ['enabled' => $cfg['automatic_tax'] ? 'true' : 'false'],
         'customer_update'     => ['address' => 'auto', 'name' => 'auto'],
         'metadata'            => $metadata,
-        'subscription_data'   => ['metadata' => $metadata],
+        'subscription_data'   => array_filter([
+            'metadata' => $metadata,
+            // IVA: tipo impositivo de Stripe (txr_...) que se suma al precio en cada factura
+            'default_tax_rates' => !empty($cfg['tax_rate_id']) ? [$cfg['tax_rate_id']] : null,
+        ]),
         'custom_text'         => [
             'submit' => ['message' => 'Suscripción mensual sin permanencia. Puedes cancelarla cuando quieras desde el portal de cliente.'],
         ],
