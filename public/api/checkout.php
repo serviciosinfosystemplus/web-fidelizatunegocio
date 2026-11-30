@@ -45,7 +45,11 @@ $d = [
     'telefono'    => ftn_clean($_POST['telefono'] ?? '', 20),
     'comentarios' => ftn_clean($_POST['comentarios'] ?? '', 480),
     'comunicaciones' => !empty($_POST['comunicaciones']) ? 'si' : 'no',
+    'partner'     => strtoupper(ftn_clean($_POST['partner'] ?? '', 20)),
 ];
+if (!preg_match('/^[A-Z0-9]{2,20}$/', $d['partner'])) {
+    $d['partner'] = '';
+}
 
 $valid = $d['negocio'] !== '' && $d['sector'] !== '' && $d['razon'] !== ''
     && preg_match('/^[A-Z0-9]{8,10}$/', $d['nif'])
@@ -71,6 +75,7 @@ $metadata = [
     'web'         => $d['web'],
     'comentarios' => $d['comentarios'],
     'comunicaciones' => $d['comunicaciones'],
+    'partner'     => $d['partner'],
     'acepta_condiciones' => date('c'),
 ];
 

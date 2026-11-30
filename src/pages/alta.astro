@@ -119,6 +119,7 @@ const sectores = [
           </div>
         </fieldset>
 
+        <input type="hidden" name="partner" id="partner" />
         <div class="hp" aria-hidden="true">
           <label for="empresa_web">No rellenar</label>
           <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" />
@@ -155,6 +156,12 @@ const sectores = [
     if (r) r.checked = true;
   }
   if (params.get('cancelado')) document.getElementById('form-cancel')!.hidden = false;
+
+  // Partner que ha traído al negocio (lo guarda Base.astro al entrar con ?p=CODIGO).
+  try {
+    const saved = JSON.parse(localStorage.getItem('ftn_partner') || 'null');
+    if (saved && saved.until > Date.now()) document.querySelector<HTMLInputElement>('#partner')!.value = saved.code;
+  } catch {}
 
   const errores: Record<string, string> = {
     datos: 'Revisa los campos marcados: falta algún dato obligatorio o no tiene el formato correcto.',

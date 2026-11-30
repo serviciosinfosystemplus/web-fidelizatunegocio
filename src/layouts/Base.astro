@@ -43,5 +43,14 @@ const fullTitle = title.includes(site.nombre) ? title : `${title} | ${site.nombr
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Enlace de un partner (?p=CODIGO): se recuerda 90 días para asignarle el alta.
+      try {
+        var p = new URLSearchParams(location.search).get('p');
+        if (p && /^[A-Za-z0-9]{2,20}$/.test(p)) {
+          localStorage.setItem('ftn_partner', JSON.stringify({ code: p.toUpperCase(), until: Date.now() + 90 * 864e5 }));
+        }
+      } catch (e) {}
+    </script>
   </body>
 </html>
