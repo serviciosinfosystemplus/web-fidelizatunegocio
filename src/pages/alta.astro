@@ -120,6 +120,7 @@ const sectores = [
         </fieldset>
 
         <input type="hidden" name="partner" id="partner" />
+        <p id="partner-note" class="partner-note" hidden>Código de partner: <strong></strong></p>
         <div class="hp" aria-hidden="true">
           <label for="empresa_web">No rellenar</label>
           <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" />
@@ -157,11 +158,23 @@ const sectores = [
   }
   if (params.get('cancelado')) document.getElementById('form-cancel')!.hidden = false;
 
-  // Partner que ha traído al negocio (lo guarda Base.astro al entrar con ?p=CODIGO).
-  try {
-    const saved = JSON.parse(localStorage.getItem('ftn_partner') || 'null');
-    if (saved && saved.until > Date.now()) document.querySelector<HTMLInputElement>('#partner')!.value = saved.code;
-  } catch {}
+  // Partner que ha traído al negocio: el de la dirección, o el guardado al entrar con ?p=CODIGO.
+  {
+    const valid = (c: string | null | undefined) => (c && /^[A-Za-z0-9]{2,20}$/.test(c) ? c.toUpperCase() : '');
+    let code = valid(params.get('p'));
+    if (!code) {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ftn_partner') || 'null');
+        if (saved && saved.until > Date.now()) code = valid(saved.code);
+      } catch {}
+    }
+    if (!code) code = valid(document.cookie.match(/(?:^|; )ftn_partner=([^;]+)/)?.[1]);
+    if (code) {
+      document.querySelector<HTMLInputElement>('#partner')!.value = code;
+      const note = document.getElementById('partner-note');
+      if (note) { note.querySelector('strong')!.textContent = code; note.hidden = false; }
+    }
+  }
 
   const errores: Record<string, string> = {
     datos: 'Revisa los campos marcados: falta algún dato obligatorio o no tiene el formato correcto.',
@@ -202,6 +215,7 @@ const sectores = [
 
 <style>
   .alta { padding: clamp(2.5rem, 6vw, 4.5rem) 0 5rem; }
+  .partner-note { margin: 0 0 1rem; padding: .6rem .9rem; border-radius: 10px; background: #e8f5ef; color: #0a4b3f; font-size: .92rem; }
   .grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3.5rem; align-items: start; }
   .intro { position: sticky; top: 100px; }
   .intro h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }

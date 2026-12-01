@@ -48,7 +48,10 @@ const fullTitle = title.includes(site.nombre) ? title : `${title} | ${site.nombr
       try {
         var p = new URLSearchParams(location.search).get('p');
         if (p && /^[A-Za-z0-9]{2,20}$/.test(p)) {
-          localStorage.setItem('ftn_partner', JSON.stringify({ code: p.toUpperCase(), until: Date.now() + 90 * 864e5 }));
+          p = p.toUpperCase();
+          // Cookie (también la lee el servidor) y localStorage, por si el navegador bloquea uno de los dos.
+          document.cookie = 'ftn_partner=' + p + '; max-age=7776000; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+          try { localStorage.setItem('ftn_partner', JSON.stringify({ code: p, until: Date.now() + 90 * 864e5 })); } catch (e) {}
         }
       } catch (e) {}
     </script>
