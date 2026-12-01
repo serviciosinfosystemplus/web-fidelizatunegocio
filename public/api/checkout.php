@@ -45,7 +45,8 @@ $d = [
     'telefono'    => ftn_clean($_POST['telefono'] ?? '', 20),
     'comentarios' => ftn_clean($_POST['comentarios'] ?? '', 480),
     'comunicaciones' => !empty($_POST['comunicaciones']) ? 'si' : 'no',
-    'partner'     => strtoupper(ftn_clean($_POST['partner'] ?? '', 20)),
+    // El formulario lo manda; si no (navegador que bloquea el almacenamiento), la cookie.
+    'partner'     => strtoupper(ftn_clean(($_POST['partner'] ?? '') !== '' ? $_POST['partner'] : ($_COOKIE['ftn_partner'] ?? ''), 20)),
 ];
 if (!preg_match('/^[A-Z0-9]{2,20}$/', $d['partner'])) {
     $d['partner'] = '';
