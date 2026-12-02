@@ -1,13 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
 ---
 <Base title="Política de cookies">
   <article class="legal"><div class="container">
     <h1>Política de cookies</h1>
-    <p>Esta web no utiliza cookies de análisis, publicidad ni seguimiento, por lo que no te pedimos consentimiento al entrar.</p>
+    <p>Una cookie es un pequeño fichero que la web guarda en tu navegador. Aquí te contamos cuáles usamos en {site.dominio} y cómo cambiar tu elección.</p>
+
+    <h2>Cookies que usamos</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nombre</th><th>Para qué sirve</th><th>Tipo</th><th>Duración</th></tr></thead>
+        <tbody>
+          <tr><td><code>ftn_consent</code></td><td>Recordar si aceptas o rechazas las cookies opcionales.</td><td>Técnica (propia)</td><td>12 meses</td></tr>
+          <tr><td><code>ftn_partner</code></td><td>Si llegas con el enlace de un partner, saber quién te ha recomendado para asignarle tu alta.</td><td>Técnica (propia)</td><td>90 días</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Las cookies técnicas son necesarias para que la web y el alta funcionen, por eso no necesitan tu consentimiento. Ahora mismo no usamos cookies de análisis ni de publicidad; si en el futuro las usamos, solo se activarán si las aceptas.</p>
+
     <h2>Cookies de terceros en el pago</h2>
     <p>Al pulsar «Continuar al pago seguro» pasas a la página de pago de Stripe (checkout.stripe.com), que utiliza cookies técnicas necesarias para procesar el pago y prevenir el fraude. Puedes consultar su <a href="https://stripe.com/es/legal/cookies-policy" rel="noopener">política de cookies</a>.</p>
-    <h2>Cómo gestionar las cookies</h2>
-    <p>Puedes bloquear o eliminar las cookies desde la configuración de tu navegador. Si en el futuro incorporamos cookies no necesarias, te pediremos tu consentimiento antes de instalarlas.</p>
+
+    <h2>Cómo cambiar tu elección</h2>
+    <p>Puedes cambiar o retirar tu consentimiento cuando quieras desde <a href="/cookies/" data-cookie-settings>Configurar cookies</a> (también en el pie de la web). Además, puedes bloquear o borrar las cookies desde la configuración de tu navegador.</p>
   </div></article>
 </Base>
+<style>
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 8px 0 16px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 700; }
+</style>

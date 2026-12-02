@@ -1,0 +1,102 @@
+---
+// Aviso y configuración de cookies. Hoy la web solo usa cookies técnicas; las
+// categorías opcionales quedan preparadas: los scripts que las necesiten deben
+// escuchar el evento "ftn:consent" o mirar window.ftnConsent antes de cargar.
+---
+<div id="cookie-consent" class="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" hidden>
+  <div class="cc-box">
+    <h2 id="cc-title" class="cc-title">Tu privacidad</h2>
+    <p class="cc-text">
+      Usamos cookies técnicas para que la web funcione y para saber qué partner te ha recomendado.
+      Con tu permiso, usaríamos también cookies de análisis para mejorar la web.
+      Más información en la <a href="/cookies/">política de cookies</a>.
+    </p>
+    <form class="cc-prefs" id="cc-prefs" hidden>
+      <label class="cc-opt">
+        <input type="checkbox" checked disabled />
+        <span><strong>Técnicas</strong> (siempre activas): navegación, formulario de alta y partner que te recomienda.</span>
+      </label>
+      <label class="cc-opt">
+        <input type="checkbox" name="analytics" />
+        <span><strong>Análisis</strong>: estadísticas anónimas de visitas.</span>
+      </label>
+    </form>
+    <div class="cc-actions">
+      <button type="button" class="btn btn-ghost cc-btn" data-cc="reject">Rechazar</button>
+      <button type="button" class="btn btn-ghost cc-btn" data-cc="config" aria-controls="cc-prefs" aria-expanded="false">Configurar</button>
+      <button type="button" class="btn btn-ghost cc-btn" data-cc="save" hidden>Guardar selección</button>
+      <button type="button" class="btn btn-primary cc-btn" data-cc="accept">Aceptar todas</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cc { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; display: flex; justify-content: center; pointer-events: none; }
+  .cc[hidden] { display: none; }
+  .cc-box { pointer-events: auto; max-width: 720px; width: 100%; background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+            border-radius: var(--radius); box-shadow: 0 20px 50px -15px rgb(29 26 23 / 35%); padding: 20px 22px; }
+  .cc-title { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 6px; }
+  .cc-text { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+  .cc-text a { color: var(--green); }
+  .cc-prefs { display: grid; gap: 10px; margin: 14px 0 0; }
+  .cc-prefs[hidden] { display: none; }
+  .cc-opt { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; }
+  .cc-opt input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex: none; }
+  .cc-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  .cc-btn { padding: 10px 18px; font-size: .95rem; }
+  .cc-btn[hidden] { display: none; }
+  @media (max-width: 560px) { .cc-actions .cc-btn { flex: 1 1 calc(50% - 8px); } }
+</style>
+
+<script is:inline>
+  (function () {
+    var KEY = 'ftn_consent';
+    var box = document.getElementById('cookie-consent');
+    var prefs = document.getElementById('cc-prefs');
+    var btn = function (n) { return box.querySelector('[data-cc="' + n + '"]'); };
+
+    function read() {
+      try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+    }
+    function apply(c) {
+      window.ftnConsent = c;
+      document.dispatchEvent(new CustomEvent('ftn:consent', { detail: c }));
+    }
+    function store(analytics) {
+      var c = { necessary: true, analytics: !!analytics, date: new Date().toISOString(), v: 1 };
+      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+      document.cookie = KEY + '=' + (analytics ? 'all' : 'necessary') + '; max-age=31536000; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      apply(c);
+      close();
+    }
+    function open(showPrefs) {
+      var c = read();
+      prefs.elements.analytics.checked = !!(c && c.analytics);
+      togglePrefs(!!showPrefs);
+      box.hidden = false;
+      document.documentElement.classList.add('cc-open');
+    }
+    function close() {
+      box.hidden = true;
+      document.documentElement.classList.remove('cc-open');
+    }
+    function togglePrefs(show) {
+      prefs.hidden = !show;
+      btn('save').hidden = !show;
+      btn('config').hidden = show;
+      btn('config').setAttribute('aria-expanded', String(show));
+    }
+
+    btn('accept').addEventListener('click', function () { store(true); });
+    btn('reject').addEventListener('click', function () { store(false); });
+    btn('config').addEventListener('click', function () { togglePrefs(true); prefs.elements.analytics.focus(); });
+    btn('save').addEventListener('click', function () { store(prefs.elements.analytics.checked); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-cookie-settings]');
+      if (a) { e.preventDefault(); open(true); }
+    });
+
+    var saved = read();
+    if (saved) { apply(saved); } else { open(false); }
+  })();
+</script>
