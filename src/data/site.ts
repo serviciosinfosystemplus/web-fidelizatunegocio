@@ -4,15 +4,16 @@ export const site = {
   dominio: 'fidelizatunegocio.es',
   url: 'https://fidelizatunegocio.es',
   email: 'info@fidelizatunegocio.es', // [revisar]
-  telefono: '[600 000 000]', // [revisar] formato visible
-  telefonoHref: '+34600000000', // [revisar] formato enlace tel:
-  whatsapp: '34600000000', // [revisar] número para wa.me, sin + ni espacios
+  telefono: '611 900 024',
+  telefonoHref: '+34611900024',
+  whatsapp: '34611900024', // número para wa.me, sin + ni espacios
   zona: 'Mesa de Ocaña, Aranjuez, sur de Madrid y comarca',
   // Titular legal de la web (aviso legal / privacidad)
   titular: {
-    nombre: 'InfosystemPlus', // [revisar] razón social completa
-    nif: '[NIF]',
-    direccion: '[Dirección], 45300 Ocaña (Toledo)',
+    nombre: 'InfosystemPlus', // nombre comercial
+    legal: 'Andrés Felipe Echeverri Urreste (InfosystemPlus)', // titular legal, para aviso legal, privacidad y condiciones
+    nif: '04231864W',
+    direccion: 'Avda. del Parque 18, Local 1, 45300 Ocaña (Toledo)',
     registro: '', // p. ej. "Inscrita en el Registro Mercantil de Toledo, tomo..., folio..." (si es sociedad)
   },
   // Enlace de inicio de sesión del portal de cliente de Stripe
