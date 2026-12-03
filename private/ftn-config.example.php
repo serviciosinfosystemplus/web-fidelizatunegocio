@@ -22,8 +22,8 @@ return [
         '360'         => 'price_XXXXXXXXXXXXXXXX', // 59,90 €/mes
     ],
     'plan_names' => [
-        'inicial' => 'Inicial', 'crecimiento' => 'Crecimiento',
-        'expansion' => 'Expansión', '360' => '360º',
+        'inicial' => 'Esencial', 'crecimiento' => 'Plus',
+        'expansion' => 'Pro', '360' => 'Completo',
     ],
 
     // IVA. Opción recomendada: precios SIN IVA en Stripe + un tipo impositivo "IVA 21 %"

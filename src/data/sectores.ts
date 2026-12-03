@@ -43,7 +43,7 @@ export const sectores: Sector[] = [
     faqs: [
       { q: '¿Sustituye a la tarjeta de sellos de papel?', a: 'Sí. Cada clienta tiene su tarjeta digital en el móvil, con su código QR. No hace falta que descargue ninguna aplicación ni que lleve nada encima.' },
       { q: '¿Funciona junto a mi programa de citas?', a: 'Sí. Es independiente de la agenda que uses: el club se encarga de bienvenidas, cumpleaños, recomendaciones y reseñas, y tú sigues reservando como siempre.' },
-      { q: '¿Cuántas clientas puedo tener en el club?', a: 'Hasta 50 en el plan Inicial, hasta 100 en Crecimiento y sin límite a partir del plan Expansión. Puedes cambiar de plan cuando lo necesites.' },
+      { q: '¿Cuántas clientas puedo tener en el club?', a: 'Hasta 50 en el plan Esencial, hasta 100 en Plus y sin límite a partir del plan Pro. Puedes cambiar de plan cuando lo necesites.' },
     ],
   },
   {
@@ -67,7 +67,7 @@ export const sectores: Sector[] = [
     ],
     regalos: ['Café o desayuno', 'Postre de la casa', 'Caña y tapa', 'Botella de vino en la cena de cumpleaños'],
     plan: 'expansion',
-    planPorque: 'En hostelería suele haber muchos clientes: el plan Expansión no tiene límite de miembros y añade las campañas para los días flojos.',
+    planPorque: 'En hostelería suele haber muchos clientes: el plan Pro no tiene límite de miembros y añade las campañas para los días flojos.',
     faqs: [
       { q: '¿Mis clientes tienen que descargar una app?', a: 'No. Se apuntan escaneando el QR del cartel de tu local y reciben su tarjeta digital por email. La enseñan en el móvil y listo.' },
       { q: '¿Cómo se apuntan los clientes?', a: 'Te damos un cartel con tu código QR para la barra, las mesas o el escaparate. Lo puedes imprimir en varios tamaños y diseños desde tu panel.' },
@@ -91,14 +91,14 @@ export const sectores: Sector[] = [
       { t: 'Bienvenida y cumpleaños', d: 'Un descuento o un detalle al apuntarse y otro por su cumpleaños, enviados de forma automática.' },
       { t: 'Tu propia base de datos', d: 'Sabes quiénes son tus clientes, cuándo vinieron por última vez y puedes exportar la lista cuando quieras.' },
       { t: 'Campañas para dar salida al stock', d: 'Rebajas, fin de temporada, Navidad o la vuelta al cole: avisa a los miembros del club con un par de clics.' },
-      { t: 'Tienda física y online', d: 'Con el plan 360º, el club también funciona con las compras de tu tienda online.' },
+      { t: 'Tienda física y online', d: 'Con el plan Completo, el club también funciona con las compras de tu tienda online.' },
     ],
     regalos: ['10 % en la próxima compra', 'Envoltorio de regalo gratis', 'Detalle sorpresa', 'Vale de 5 € en compras de más de 30 €'],
     plan: 'expansion',
     planPorque: 'Las campañas de ventas y la base de datos de clientes son las herramientas que más rinden en una tienda.',
     faqs: [
       { q: '¿Necesito un TPV o un programa concreto?', a: 'No. El club funciona aparte de tu caja: tú o tu dependiente registráis las visitas desde el móvil o el ordenador.' },
-      { q: '¿Y si también vendo por internet?', a: 'El plan 360º conecta el club con tu tienda online para que el cliente sea el mismo en los dos canales.' },
+      { q: '¿Y si también vendo por internet?', a: 'El plan Completo conecta el club con tu tienda online para que el cliente sea el mismo en los dos canales.' },
       { q: '¿Los datos de mis clientes son míos?', a: 'Sí. Puedes descargar la lista de tus clientes en cualquier momento. Nosotros solo la tratamos para dar el servicio, según la normativa de protección de datos.' },
     ],
   },
@@ -155,7 +155,7 @@ export const sectores: Sector[] = [
     faqs: [
       { q: '¿Sustituye a mi programa de gestión de socios?', a: 'No, lo complementa. Tu programa sigue gestionando cuotas y accesos; el club se ocupa de premiar y de traer socios nuevos.' },
       { q: '¿Puedo pedir datos como el objetivo o el horario preferido?', a: 'Sí. Puedes añadir campos propios al formulario de alta del club: texto, listas, fechas, casillas…' },
-      { q: '¿Y si tengo más de 100 socios?', a: 'A partir del plan Expansión los miembros son ilimitados.' },
+      { q: '¿Y si tengo más de 100 socios?', a: 'A partir del plan Pro los miembros son ilimitados.' },
     ],
   },
 ];
