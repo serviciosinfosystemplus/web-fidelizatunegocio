@@ -10,14 +10,39 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  /** Datos estructurados (schema.org) propios de la página. */
+  schema?: Record<string, unknown>[];
 }
 const {
   title,
   description = 'Club VIP, regalos de bienvenida y cumpleaños, captación de clientes y reseñas en Google para comercios locales. Desde 9,90 €/mes, sin permanencia.',
   noindex = false,
+  schema = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = title.includes(site.nombre) ? title : `${title} | ${site.nombre}`;
+
+// Quién está detrás de la web: se repite en todas las páginas.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organizacion`,
+  name: site.nombre,
+  url: `${site.url}/`,
+  logo: `${site.url}/favicon.svg`,
+  email: site.email,
+  telephone: site.telefonoHref,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Avda. del Parque 18, Local 1',
+    postalCode: '45300',
+    addressLocality: 'Ocaña',
+    addressRegion: 'Toledo',
+    addressCountry: 'ES',
+  },
+  parentOrganization: { '@type': 'Organization', name: site.titular.nombre, url: 'https://infosystemplus.com/' },
+};
+const jsonLd = [organization, ...schema].map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 ---
 <!doctype html>
 <html lang="es">
@@ -37,6 +62,8 @@ const fullTitle = title.includes(site.nombre) ? title : `${title} | ${site.nombr
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.nombre} />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={j} />)}
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
