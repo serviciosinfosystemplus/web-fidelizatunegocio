@@ -23,7 +23,7 @@ return [
     ],
     'plan_names' => [
         'inicial' => 'Esencial', 'crecimiento' => 'Plus',
-        'expansion' => 'Pro', '360' => 'Completo',
+        'expansion' => 'Pro', '360' => 'Total',
     ],
 
     // IVA. Opción recomendada: precios SIN IVA en Stripe + un tipo impositivo "IVA 21 %"
