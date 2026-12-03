@@ -16,7 +16,7 @@ export const notaPrecio = 'IVA no incluido · pago mensual · sin permanencia';
 export const planes: Plan[] = [
   {
     id: 'inicial',
-    nombre: 'Inicial',
+    nombre: 'Esencial',
     precio: '9,90',
     miembros: 'Club VIP de hasta 50 clientes',
     resumen: 'Para empezar a premiar a tus clientes de siempre.',
@@ -24,12 +24,12 @@ export const planes: Plan[] = [
   },
   {
     id: 'crecimiento',
-    nombre: 'Crecimiento',
+    nombre: 'Plus',
     precio: '19,90',
     miembros: 'Club VIP de hasta 100 clientes',
     resumen: 'Tus clientes te traen clientes nuevos y más reseñas.',
     incluye: [
-      'Todo lo del plan Inicial',
+      'Todo lo del plan Esencial',
       'Club VIP hasta 100 miembros',
       'Captación de clientes nuevos',
       'Más reseñas en Google',
@@ -38,12 +38,12 @@ export const planes: Plan[] = [
   },
   {
     id: 'expansion',
-    nombre: 'Expansión',
+    nombre: 'Pro',
     precio: '39,90',
     miembros: 'Club VIP ilimitado',
     resumen: 'Campañas de ventas sobre tu propia base de datos.',
     incluye: [
-      'Todo lo del plan Crecimiento',
+      'Todo lo del plan Plus',
       'Miembros ilimitados',
       'Campañas de ventas',
       'Base de datos de clientes',
@@ -51,12 +51,12 @@ export const planes: Plan[] = [
   },
   {
     id: '360',
-    nombre: '360º',
+    nombre: 'Completo',
     precio: '59,90',
     miembros: 'Club VIP ilimitado + tienda online',
     resumen: 'Fidelización en tienda física y online, conectadas.',
     incluye: [
-      'Todo lo del plan Expansión',
+      'Todo lo del plan Pro',
       'Miembros ilimitados',
       'Integración con tu tienda online',
     ],
