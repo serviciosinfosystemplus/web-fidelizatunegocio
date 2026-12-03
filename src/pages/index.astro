@@ -4,6 +4,7 @@ import StampCard from '../components/StampCard.astro';
 import PlanCard from '../components/PlanCard.astro';
 import { planes } from '../data/planes';
 import { site } from '../data/site';
+import { sectores as paginasSector } from '../data/sectores';
 
 const ventajas = [
   { n: '01', t: 'Clientes que vuelven', d: 'Tus clientes se unen a tu Club VIP y reciben un regalo de bienvenida y otro por su cumpleaños. Tienen un motivo para volver a tu tienda y no a la de enfrente.' },
@@ -20,15 +21,13 @@ const pasos = [
 ];
 
 const sectores = [
-  { e: '🛍️', t: 'Comercio local y tiendas', d: 'Moda, calzado, regalo, papelería, ferretería, informática…' },
-  { e: '☕', t: 'Bares, cafeterías y restaurantes', d: 'Clientes de diario que valoran un detalle por volver.' },
-  { e: '✂️', t: 'Peluquerías y estética', d: 'Citas recurrentes y cumpleaños que se convierten en visitas.' },
-  { e: '🥖', t: 'Alimentación', d: 'Panaderías, fruterías, carnicerías, herbolarios.' },
-  { e: '🏋️', t: 'Gimnasios y academias', d: 'Cuotas, renovaciones y recomendaciones entre alumnos.' },
-  { e: '🐾', t: 'Servicios de barrio', d: 'Veterinarias, talleres, ópticas, farmacias y parafarmacias.' },
+  ...paginasSector.map((p) => ({ e: p.emoji, t: p.nombre, d: p.ejemplos, href: `/${p.slug}/` })),
+  { e: '🐾', t: 'Servicios de barrio', d: 'Veterinarias, talleres, ópticas, farmacias y parafarmacias.', href: '' },
 ];
 
 const faqs = [
+  { q: '¿Qué es un programa de fidelización de clientes?', a: 'Es un sistema para premiar a los clientes que repiten: se apuntan a tu club, reciben regalos (de bienvenida, de cumpleaños, por traer a un amigo) y tienen un motivo para volver a tu negocio y no a otro. Fideliza tu Negocio lo hace de forma automática.' },
+  { q: '¿Mis clientes tienen que descargar una app?', a: 'No. Se apuntan escaneando el código QR de tu cartel y reciben su tarjeta de fidelización digital por email. La enseñan en el móvil cuando vienen, sin aplicaciones ni tarjetas de cartón.' },
   { q: '¿Tengo permanencia?', a: 'No. Pagas mes a mes y puedes cancelar cuando quieras desde tu portal de cliente. La suscripción sigue activa hasta el final del mes ya pagado.' },
   { q: '¿Cómo se paga?', a: 'Con tarjeta, a través de Stripe, una de las plataformas de pago más usadas del mundo. Nosotros nunca vemos ni guardamos los datos de tu tarjeta. Cada mes recibes tu factura por email.' },
   { q: '¿Puedo cambiar de plan más adelante?', a: 'Sí. Puedes subir o bajar de plan cuando lo necesites; el importe se ajusta en la siguiente factura.' },
@@ -36,17 +35,62 @@ const faqs = [
   { q: '¿Qué pasa después de pagar?', a: 'Recibes al momento un email para crear tu contraseña y entrar en tu panel. Además, te llamamos en 24–48 h laborables para ayudarte a poner en marcha tu club.' },
   { q: '¿Quién me atiende?', a: `${site.titular.nombre}, empresa de informática de Ocaña que desarrolla la plataforma. Damos servicio en ${site.zona}, y también a distancia en el resto de España.` },
 ];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.nombre,
+    url: `${site.url}/`,
+    inLanguage: 'es-ES',
+    publisher: { '@id': `${site.url}/#organizacion` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: site.nombre,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: `${site.url}/`,
+    description: 'Programa de fidelización de clientes para comercios locales: club VIP, tarjeta digital, regalos de bienvenida y cumpleaños, captación por recomendación y reseñas en Google.',
+    provider: { '@id': `${site.url}/#organizacion` },
+    offers: planes.map((p) => ({
+      '@type': 'Offer',
+      name: `Plan ${p.nombre}`,
+      description: p.incluye.join(', '),
+      priceCurrency: 'EUR',
+      price: p.precio.replace(',', '.'),
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: p.precio.replace(',', '.'),
+        priceCurrency: 'EUR',
+        unitCode: 'MON',
+        valueAddedTaxIncluded: false,
+      },
+      url: `${site.url}/alta/?plan=${p.id}`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 ---
-<Base title="Fideliza tu Negocio · Clientes que vuelven y clientes nuevos, en automático">
+<Base
+  title="Programa de fidelización de clientes para comercios"
+  description="Tarjeta de fidelización digital y club VIP para tu comercio: regalos, clientes por recomendación y reseñas en Google. Desde 9,90 €/mes, sin permanencia."
+  schema={schema}
+>
   <!-- HERO -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Fidelización automática para comercios locales</p>
+        <p class="eyebrow">Programa de fidelización para comercios locales</p>
         <h1>Que tus clientes <span class="hl">vuelvan</span> y traigan a otros.</h1>
         <p class="lead">
-          Club VIP, regalos de bienvenida y de cumpleaños, clientes nuevos por recomendación y más reseñas en Google.
-          Todo funciona solo, desde <strong>9,90 €/mes</strong> y sin permanencia.
+          Tu propio club VIP con tarjeta de fidelización digital: regalos de bienvenida y de cumpleaños, clientes nuevos
+          por recomendación y más reseñas en Google. Sin app y sin tarjetas de cartón. Todo funciona solo, desde <strong>9,90 €/mes</strong> y sin permanencia.
         </p>
         <div class="ctas">
           <a class="btn btn-primary" href="/alta/">Darme de alta</a>
@@ -134,10 +178,14 @@ const faqs = [
         {sectores.map((s) => (
           <li>
             <span class="emoji" aria-hidden="true">{s.e}</span>
-            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+            <div>
+              <h3>{s.href ? <a href={s.href}>{s.t}</a> : s.t}</h3>
+              <p>{s.d}</p>
+            </div>
           </li>
         ))}
       </ul>
+      <p class="zona">¿Tienes un negocio en Ocaña, Aranjuez o la Mesa de Ocaña? <a href="/fidelizacion-clientes-ocana-aranjuez/">Te lo dejamos funcionando en persona</a>.</p>
     </div>
   </section>
 
@@ -213,6 +261,9 @@ const faqs = [
   .sectores li { display: flex; gap: 1rem; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
   .sectores h3 { font-size: 1.08rem; margin-bottom: 0.25rem; }
   .sectores p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .sectores h3 a { color: var(--ink); text-decoration-color: var(--green); text-underline-offset: 3px; }
+  .sectores h3 a:hover { color: var(--green); }
+  .zona { margin: 2rem 0 0; color: var(--ink-soft); }
   .emoji { font-size: 1.8rem; line-height: 1; background: var(--green-tint); border-radius: 12px; padding: 0.55rem; }
 
   .faq-sec { background: var(--paper); border-block: 1px solid var(--line); }

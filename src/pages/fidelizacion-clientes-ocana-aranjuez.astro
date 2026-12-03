@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import { local, sectores } from '../data/sectores';
+import { site } from '../data/site';
+
+const url = `${site.url}/${local.slug}/`;
+const faqs = [
+  { q: '¿Venís a mi negocio a configurarlo?', a: `Sí. En ${site.zona} podemos pasarnos por tu local para dejar el club funcionando y explicarte el panel. Si lo prefieres, lo hacemos por teléfono o videollamada.` },
+  { q: '¿Dónde estáis?', a: `En ${site.titular.direccion}. Horario: ${site.horario}.` },
+  { q: '¿Y si mi negocio está fuera de la comarca?', a: 'También trabajamos en el resto de España. La puesta en marcha se hace a distancia y el sistema funciona igual.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `${site.url}/#local`,
+    name: `${site.nombre} · ${site.titular.nombre}`,
+    url,
+    telephone: site.telefonoHref,
+    email: site.email,
+    priceRange: '9,90 € – 59,90 €/mes',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Avda. del Parque 18, Local 1',
+      postalCode: '45300',
+      addressLocality: 'Ocaña',
+      addressRegion: 'Toledo',
+      addressCountry: 'ES',
+    },
+    areaServed: local.pueblos.map((p) => ({ '@type': 'Place', name: p })),
+    openingHoursSpecification: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '10:00', closes: '14:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '17:00', closes: '20:30' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:30', closes: '14:00' },
+    ],
+    parentOrganization: { '@id': `${site.url}/#organizacion` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title={local.title} description={local.description} schema={schema}>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">📍 Ocaña · Mesa de Ocaña · Aranjuez</p>
+      <h1>Fidelización de clientes para los comercios de nuestra comarca.</h1>
+      <p class="lead">
+        Somos {site.titular.nombre}, empresa de informática de Ocaña. Hemos creado nuestra propia plataforma de
+        fidelización para que los negocios de la zona tengan lo mismo que las grandes cadenas: club VIP, regalos de
+        bienvenida y cumpleaños, clientes nuevos por recomendación y más reseñas en Google.
+      </p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="/alta/">Darme de alta</a>
+        <a class="btn btn-ghost" href={`tel:${site.telefonoHref}`}>Llamar al {site.telefono}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container two">
+      <div>
+        <h2>Cerca de ti, en persona.</h2>
+        <p>
+          Una plataforma online está bien, pero a veces lo que hace falta es que alguien venga, te lo deje configurado y te
+          enseñe a usarlo. Damos servicio presencial en:
+        </p>
+        <ul class="pueblos">{local.pueblos.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h3>Visítanos</h3>
+        <p>{site.titular.direccion}</p>
+        <p class="muted">{site.horario}</p>
+        <p><a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola, tengo un negocio en la zona y quiero información sobre el club de clientes')}`} rel="noopener">Escríbenos por WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Para todo tipo de negocios de la zona.</h2>
+      <ul class="sect">
+        {sectores.map((s) => (
+          <li><a href={`/${s.slug}/`}><span aria-hidden="true">{s.emoji}</span> {s.nombre}</a><p>{s.ejemplos}</p></li>
+        ))}
+      </ul>
+      <p class="more">Precios desde <strong>9,90 €/mes</strong> más IVA, sin permanencia. <a href="/#planes">Ver planes</a>.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container faq-grid">
+      <div><p class="eyebrow">Preguntas frecuentes</p><h2>Lo que nos preguntan los negocios de la zona.</h2></div>
+      <div>{faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .hero h1 { max-width: 22ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .alt { background: var(--amber-tint); }
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+  .pueblos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pueblos li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem; font-weight: 600; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; }
+  .muted { color: var(--ink-soft); }
+  .sect { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .sect li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; }
+  .sect a { font-weight: 700; color: var(--ink); }
+  .sect p { margin: 0.3rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .more { margin-top: 2rem; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 1.1rem 0; font-weight: 700; font-size: 1.05rem; }
+  details p { color: var(--ink-soft); margin: 0 0 1.1rem; }
+  @media (max-width: 880px) { .two, .faq-grid { grid-template-columns: 1fr; } .sect { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .sect { grid-template-columns: 1fr; } }
+</style>
