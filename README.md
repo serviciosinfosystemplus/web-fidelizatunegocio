@@ -35,7 +35,7 @@ private/ftn-config.example.php ← plantilla de la configuración con las claves
 
 ## 1. Configurar Stripe (primero en modo prueba)
 
-1. **Productos**: Catálogo de productos → crea un producto por plan (Esencial, Plus, Pro, Completo) con un **precio recurrente mensual** en EUR (9,90 / 19,90 / 39,90 / 59,90). Copia cada `price_...`.
+1. **Productos**: Catálogo de productos → crea un producto por plan (Esencial, Plus, Pro, Total) con un **precio recurrente mensual** en EUR (9,90 / 19,90 / 39,90 / 59,90). Copia cada `price_...`.
    - IVA: crea los precios **sin IVA** (en "Incluir impuestos en el precio" elige **No**). Después, en *Catálogo de productos → Tasas de impuestos*, crea "IVA 21 %" (España, **no incluido** en el precio) y pega su ID (`txr_...`) en `tax_rate_id` de `ftn-config.php`. Stripe sumará el IVA en cada factura y lo mostrará desglosado.
 2. **Portal de cliente**: Configuración → Facturación → Portal de clientes. Activa cancelar suscripción (al final del periodo), cambiar de plan (añade los 4 productos), actualizar método de pago y ver facturas. Activa el **enlace de inicio de sesión** y cópialo.
 3. **Webhook**: Desarrolladores → Webhooks → Añadir endpoint `https://fidelizatunegocio.es/api/webhook.php` con los eventos:

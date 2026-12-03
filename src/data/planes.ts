@@ -51,7 +51,7 @@ export const planes: Plan[] = [
   },
   {
     id: '360',
-    nombre: 'Completo',
+    nombre: 'Total',
     precio: '59,90',
     miembros: 'Club VIP ilimitado + tienda online',
     resumen: 'Fidelización en tienda física y online, conectadas.',
