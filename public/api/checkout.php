@@ -58,7 +58,8 @@ $valid = $d['negocio'] !== '' && $d['sector'] !== '' && $d['razon'] !== ''
     && $d['poblacion'] !== '' && $d['provincia'] !== '' && $d['contacto'] !== ''
     && filter_var($d['email'], FILTER_VALIDATE_EMAIL)
     && preg_match('/^[0-9 +]{9,20}$/', $d['telefono'])
-    && !empty($_POST['acepto']);
+    && !empty($_POST['acepto'])
+    && !empty($_POST['profesional']);
 
 if (!$valid) {
     ftn_redirect('/alta/?error=datos' . $planQ);
@@ -84,6 +85,8 @@ $metadata = [
     'comunicaciones' => $d['comunicaciones'],
     'partner'     => $d['partner'],
     'acepta_condiciones' => date('c'),
+    'declara_profesional' => 'si',
+    'version_condiciones' => '2026-12',
 ];
 
 try {
