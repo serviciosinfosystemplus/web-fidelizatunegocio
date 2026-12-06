@@ -117,8 +117,21 @@ try {
         }
     }
 
+    // Código promocional del enlace (?codigo=...): se aplica directamente.
+    // Sin código, Stripe deja escribirlo en la pantalla de pago.
+    $discount = null;
+    $codigo = strtoupper(ftn_clean($_POST['codigo'] ?? '', 40));
+    if ($codigo !== '' && preg_match('/^[A-Z0-9_-]{3,40}$/', $codigo)) {
+        $promo = stripe_api('GET', 'promotion_codes', ['code' => $codigo, 'active' => 'true', 'limit' => 1]);
+        if (empty($promo['data'][0]['id'])) {
+            ftn_redirect('/alta/?error=codigo' . $planQ);
+        }
+        $discount = $promo['data'][0]['id'];
+        $metadata['codigo_promocional'] = $codigo;
+    }
+
     $site = rtrim($cfg['site_url'], '/');
-    $session = stripe_api('POST', 'checkout/sessions', [
+    $session = stripe_api('POST', 'checkout/sessions', array_filter([
         'mode'                => 'subscription',
         'customer'            => $customerId,
         'client_reference_id' => $ref,
@@ -129,7 +142,9 @@ try {
             'tax_rates' => !empty($cfg['tax_rate_id']) ? [$cfg['tax_rate_id']] : null,
         ])],
         'locale'              => 'es',
-        'allow_promotion_codes' => 'true',
+        // Stripe no admite a la vez un descuento aplicado y el campo para escribir códigos.
+        'allow_promotion_codes' => $discount ? null : 'true',
+        'discounts'           => $discount ? [['promotion_code' => $discount]] : null,
         'automatic_tax'       => ['enabled' => $cfg['automatic_tax'] ? 'true' : 'false'],
         'customer_update'     => ['address' => 'auto', 'name' => 'auto'],
         'metadata'            => $metadata,
@@ -142,8 +157,8 @@ try {
             'submit' => ['message' => 'Suscripción mensual sin permanencia. Puedes cancelarla cuando quieras desde el portal de cliente.'],
         ],
         'success_url' => $site . '/gracias/?session_id={CHECKOUT_SESSION_ID}',
-        'cancel_url'  => $site . '/alta/?cancelado=1' . $planQ,
-    ]);
+        'cancel_url'  => $site . '/alta/?cancelado=1' . $planQ . ($discount ? '&codigo=' . rawurlencode($codigo) : ''),
+    ], fn ($v) => $v !== null));
 
     ftn_log('altas.jsonl', [
         'estado'   => 'pendiente_pago',
