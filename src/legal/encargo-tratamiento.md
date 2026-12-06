@@ -49,15 +49,16 @@ El encargado se compromete a:
 - Conexiones cifradas (HTTPS) en la web, la plataforma y los formularios del club.
 - Acceso a la plataforma con usuario y contraseña personal; contraseñas guardadas cifradas.
 - Separación de los datos de cada cliente: cada negocio solo ve los suyos.
-- Copias de seguridad periódicas. **[revisar con InfosystemPlus]** frecuencia y lugar.
-- Servidores propios del encargado, administrados con Plesk. **[revisar con InfosystemPlus]** ubicación (debe estar en la UE o el EEE).
+- Copia de seguridad diaria, guardada en Google Drive. **[revisar]** Conviene que las copias estén cifradas antes de subirlas.
+- Servidor del encargado administrado con Plesk, alojado en Hostinet, en España.
 - Actualización periódica del software y registro de accesos.
 
 ## 8. Subencargados
 
 El cliente autoriza de forma general al encargado a recurrir a subencargados para prestar el servicio. El encargado les impondrá por contrato las mismas obligaciones de este documento. A la firma son:
 
-- **Proveedor del servidor y del centro de datos:** **[revisar con InfosystemPlus]** nombre y país.
+- **Hostinet** (España): alojamiento del servidor y centro de datos.
+- **Google** (Google Drive): almacenamiento de las copias de seguridad. Google puede tratar datos fuera del EEE; lo hace con las garantías del RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo). **[revisar]**
 - **El partner que tenga asignado el cliente**, si lo tiene: puede acceder a la cuenta del cliente para configurarla y darle soporte básico. Está obligado por su contrato de partner a la confidencialidad y a tratar los datos solo para ese fin.
 
 El encargado avisará al cliente por email de cualquier cambio en los subencargados, y el cliente podrá oponerse dándose de baja del servicio. **[revisar]** Plazo de preaviso (p. ej., 15 días).
