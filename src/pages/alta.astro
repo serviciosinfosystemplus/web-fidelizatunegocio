@@ -121,6 +121,8 @@ const sectores = [
 
         <input type="hidden" name="partner" id="partner" />
         <p id="partner-note" class="partner-note" hidden>Código de partner: <strong></strong></p>
+        <input type="hidden" name="codigo" id="codigo" />
+        <p id="codigo-note" class="partner-note" hidden>Código promocional <strong></strong>: se aplicará en la pantalla de pago.</p>
         <div class="hp" aria-hidden="true">
           <label for="empresa_web">No rellenar</label>
           <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" />
@@ -180,7 +182,19 @@ const sectores = [
     }
   }
 
+  // Código promocional que llega en el enlace (?codigo=PRIMERMES): se aplica solo en el pago.
+  {
+    const c = params.get('codigo');
+    if (c && /^[A-Za-z0-9_-]{3,40}$/.test(c)) {
+      const code = c.toUpperCase();
+      document.querySelector<HTMLInputElement>('#codigo')!.value = code;
+      const note = document.getElementById('codigo-note');
+      if (note) { note.querySelector('strong')!.textContent = code; note.hidden = false; }
+    }
+  }
+
   const errores: Record<string, string> = {
+    codigo: 'El código promocional no es válido o ha caducado. Puedes continuar sin él o escribirnos.',
     datos: 'Revisa los campos marcados: falta algún dato obligatorio o no tiene el formato correcto.',
     stripe: 'No hemos podido conectar con la pasarela de pago. Inténtalo de nuevo en unos minutos o llámanos.',
     limite: 'Has hecho demasiados intentos seguidos. Espera unos minutos e inténtalo otra vez.',
