@@ -1,10 +1,18 @@
 ---
-import Base from '../layouts/Base.astro';
-import { Content } from '../legal/encargo-tratamiento.md';
+// El contrato vive en la plataforma, con sus versiones. Esta URL redirige allí.
+import { site } from '../data/site';
+const url = site.encargoTratamiento;
 ---
-<Base title="Contrato de encargo del tratamiento" description="Condiciones en las que Fideliza tu Negocio trata, por cuenta de cada negocio, los datos de los clientes de su club (art. 28 RGPD).">
-  <article class="legal"><div class="container">
-    <h1>Contrato de encargo del tratamiento</h1>
-    <Content />
-  </div></article>
-</Base>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${url}`} />
+    <link rel="canonical" href={url} />
+    <title>Contrato de encargo del tratamiento</title>
+  </head>
+  <body>
+    <p>El contrato de encargo del tratamiento está en <a href={url}>{url}</a>.</p>
+  </body>
+</html>
