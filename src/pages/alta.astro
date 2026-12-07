@@ -130,8 +130,12 @@ const sectores = [
 
         <div class="consent">
           <label class="check">
+            <input type="checkbox" name="profesional" value="1" required />
+            <span>Declaro que contrato en nombre de mi empresa o para mi actividad profesional, y no como consumidor. *</span>
+          </label>
+          <label class="check">
             <input type="checkbox" name="acepto" value="1" required />
-            <span>He leído y acepto las <a href="/condiciones/" target="_blank">condiciones de contratación</a> y la <a href="/privacidad/" target="_blank">política de privacidad</a>. *</span>
+            <span>He leído y acepto las <a href="/condiciones/" target="_blank">condiciones de contratación</a> y la <a href="/privacidad/" target="_blank">política de privacidad</a>, incluido el <a href={site.encargoTratamiento} target="_blank" rel="noopener">contrato de encargo del tratamiento</a>. *</span>
           </label>
           <label class="check">
             <input type="checkbox" name="comunicaciones" value="1" />

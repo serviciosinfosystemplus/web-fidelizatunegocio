@@ -1,0 +1,18 @@
+---
+// El contrato vive en la plataforma, con sus versiones. Esta URL redirige allí.
+import { site } from '../data/site';
+const url = site.encargoTratamiento;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${url}`} />
+    <link rel="canonical" href={url} />
+    <title>Contrato de encargo del tratamiento</title>
+  </head>
+  <body>
+    <p>El contrato de encargo del tratamiento está en <a href={url}>{url}</a>.</p>
+  </body>
+</html>

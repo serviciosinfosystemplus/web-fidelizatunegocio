@@ -7,7 +7,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(gracias|404)\//.test(page),
+      filter: (page) => !/\/(gracias|404|encargo-tratamiento)\//.test(page),
     }),
   ],
 });

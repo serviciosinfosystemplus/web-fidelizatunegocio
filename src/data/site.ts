@@ -19,6 +19,8 @@ export const site = {
   // Enlace de inicio de sesión del portal de cliente de Stripe
   // (Stripe > Configuración > Facturación > Portal de clientes > "Enlace de inicio de sesión")
   portalStripe: 'https://billing.stripe.com/p/login/3cIdRb8dA45K0GWcgvg3600',
+  // Contrato de encargo del tratamiento: se publica y versiona en la plataforma (una sola copia).
+  encargoTratamiento: 'https://app.fidelizatunegocio.es/legal/company-dpa',
   // Panel de la plataforma para las empresas clientes
   panelUrl: 'https://app.fidelizatunegocio.es/empresa',
   horario: 'L–V 10:00–14:00 y 17:00–20:30 · Sáb 10:30–14:00',
